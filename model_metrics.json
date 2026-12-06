@@ -1,0 +1,43 @@
+{
+  "model_type": "DecisionTreeClassifier",
+  "criterion": "gini",
+  "max_depth": 4,
+  "tree_depth": 4,
+  "n_leaves": 16,
+  "features": [
+    "Pclass",
+    "Sex",
+    "Age",
+    "Fare"
+  ],
+  "sex_encoding": {
+    "male": 0,
+    "female": 1
+  },
+  "total_records": 714,
+  "train_records": 571,
+  "test_records": 143,
+  "survival_rate": 0.4062,
+  "test_accuracy": 0.7972,
+  "precision": 0.7636,
+  "recall": 0.7241,
+  "f1_score": 0.7434,
+  "cv_accuracy_mean": 0.79,
+  "cv_accuracy_std": 0.0266,
+  "confusion_matrix": [
+    [
+      72,
+      13
+    ],
+    [
+      16,
+      42
+    ]
+  ],
+  "feature_importances": {
+    "Pclass": 0.235,
+    "Sex": 0.5451,
+    "Age": 0.1376,
+    "Fare": 0.0824
+  }
+}
