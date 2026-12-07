@@ -1,6 +1,8 @@
-# Titanic Survival Prediction – Machine Learning Web App
+# Titanic Survival Prediction – Machine Learning Web App & EDA
 
-A responsive, production-ready Streamlit web application that predicts passenger survival aboard the RMS Titanic using a **Decision Tree Classifier** trained on historical passenger data.
+A responsive, production-ready Streamlit web application that predicts passenger survival aboard the RMS Titanic using a **Decision Tree Classifier** trained on historical passenger data, alongside the exploratory data analysis (`Titanic_EDA.ipynb`) in this repository.
+
+**Live App (Railway):** https://titanic-web-app-production.up.railway.app
 
 ---
 
@@ -17,7 +19,7 @@ A responsive, production-ready Streamlit web application that predicts passenger
 ## Project Structure
 
 ```text
-Titanic Survival Prediction Web App/
+titanic-survival-prediction/
 ├── .streamlit/
 │   └── config.toml        # Black & Teal Dark Luxury Streamlit theme configuration
 ├── app.py                 # Main Streamlit web application
@@ -25,7 +27,10 @@ Titanic Survival Prediction Web App/
 ├── model.joblib           # Pre-trained scikit-learn DecisionTreeClassifier
 ├── model_metrics.json     # Persisted evaluation metrics & feature importances
 ├── titanic.csv            # Titanic passenger dataset (891 rows; 714 complete feature rows)
-├── requirements.txt       # Python dependencies for local & Streamlit Cloud deployment
+├── requirements.txt       # Python dependencies for local & cloud deployment
+├── Titanic_EDA.ipynb      # Exploratory Data Analysis notebook
+├── project-1-guide.pdf    # Project guide
+├── titanic.zip            # Original dataset archive
 └── README.md              # Project documentation
 ```
 
@@ -66,9 +71,20 @@ Titanic Survival Prediction Web App/
 
 ---
 
+## Exploratory Data Analysis (`Titanic_EDA.ipynb`)
+
+The repository also includes the earlier **Titanic Exploratory Data Analysis** notebook (`Titanic_EDA.ipynb`) analyzing the 891-row Titanic dataset across gender, passenger class, and age groups:
+
+| Segment | Highlight | Survival Rate |
+|---|---|---:|
+| Gender | Female vs. Male | **74.20%** vs. **18.89%** |
+| Class | 1st / 2nd / 3rd Class | **62.96%** / **47.28%** / **24.24%** |
+| Age Group | Children / Young Adults / Adults / Seniors | **53.98%** / **35.74%** / **38.21%** / **26.92%** |
+
+---
+
 ## Deploying to Streamlit Community Cloud
 
-1. Push this repository (including `app.py`, `train_model.py`, `model.joblib`, `model_metrics.json`, `titanic.csv`, `requirements.txt`, and `.streamlit/config.toml`) to GitHub.
-2. Go to [share.streamlit.io](https://share.streamlit.io/) and click **New app**.
-3. Select your repository, branch, and set **Main file path** to `app.py`.
-4. Click **Deploy**. If `model.joblib` encounters a cross-version scikit-learn mismatch on cloud, `app.py` automatically rebuilds it cleanly from `titanic.csv`.
+1. Open [share.streamlit.io](https://share.streamlit.io/) and click **New app**.
+2. Select `PRAJITHAMARY/titanic-survival-prediction`, branch `main`, and set **Main file path** to `app.py`.
+3. Click **Deploy**. If `model.joblib` encounters a cross-version scikit-learn mismatch on cloud, `app.py` automatically rebuilds it cleanly from `titanic.csv`.
